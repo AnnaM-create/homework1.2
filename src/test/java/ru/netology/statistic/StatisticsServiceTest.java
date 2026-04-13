@@ -1,7 +1,6 @@
 package ru.netology.statistic;
 
-import org.junit.jupiter.api
-        .Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 public class StatisticsServiceTest {
@@ -14,6 +13,18 @@ public class StatisticsServiceTest {
         long expected = 12;
 
         long actual = service.findMax(incomesInBillions);
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    void findMax_whenMaxIsNotFirst() {
+        StatisticsService service = new StatisticsService();
+
+        long[] incomes = {5, 10, 3};
+        long expected = 10;
+
+        long actual = service.findMax(incomes);
 
         Assertions.assertEquals(expected, actual);
     }
